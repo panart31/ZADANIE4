@@ -312,6 +312,7 @@ class TitleBar(QWidget):
     """Своя тёмная полоса заголовка вместо стандартной рамки Windows."""
 
     def __init__(self, window, title):
+        """Собираю полосу заголовка: значок, название и три кнопки управления."""
         super().__init__(window)
         self.window = window
         self._offset = None
@@ -358,9 +359,11 @@ class TitleBar(QWidget):
             event.accept()
 
     def mouseReleaseEvent(self, event):
+        """Отпускаю заголовок: сбрасываю точку захвата, перетаскивание закончено."""
         self._offset = None
 
     def mouseDoubleClickEvent(self, event):
+        """Разворачиваю окно на весь экран двойным щелчком по заголовку."""
         self.window.toggle_max()
 
 
@@ -371,12 +374,14 @@ class BenchmarkWorker(QThread):
     failed = Signal(str)
 
     def __init__(self, service, count, workers, parent=None):
+        """Сохраняю сервис и параметры замера, сам расчёт пойдёт в методе run."""
         super().__init__(parent)
         self.service = service
         self.count = count
         self.workers = workers
 
     def run(self):
+        """Считаю замер в фоне и отправляю наружу результат или текст ошибки."""
         try:
             result = self.service.benchmark_report(
                 count=self.count, length=8, workers=self.workers
@@ -439,6 +444,7 @@ class MainWindow(QMainWindow):
     """Окно с вкладками для трёх задач, замера скорости и журнала."""
 
     def __init__(self, service, parent=None):
+        """Собираю окно: меню, вкладки и загруженный журнал прошлых запусков."""
         super().__init__(parent)
         self.service = service
         self._worker = None

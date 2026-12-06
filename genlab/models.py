@@ -153,6 +153,7 @@ class TaskResult:
     duration_ms: float
 
     def __str__(self):
+        """Показываю результат коротко: название задачи и её итог."""
         return f"{self.task}: {self.summary}"
 
 
@@ -170,4 +171,5 @@ class RunRecord:
     run_id: int | None = None
 
     def __str__(self):
+        """Показываю запись журнала одной строкой: время, задачу и итог."""
         return f"{self.created} | {self.task} | {self.summary}"

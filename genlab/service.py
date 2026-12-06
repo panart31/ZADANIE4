@@ -45,6 +45,7 @@ class GenLabService:
     """Считаю задачи и записываю каждый запуск в журнал."""
 
     def __init__(self, storage):
+        """Принимаю хранилище журнала, чтобы каждый расчёт можно было записать."""
         self.storage = storage
 
     def _save(self, task, summary, preview, duration_ms):
