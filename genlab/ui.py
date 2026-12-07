@@ -559,7 +559,8 @@ class MainWindow(QMainWindow):
         self.circle_end = QLineEdit("100")
         self.circle_step = QLineEdit("1")
         self.circle_limit = QSpinBox()
-        self.circle_limit.setRange(1, 50)
+        # по заданию выводим первые пять значений, больше не разрешаю
+        self.circle_limit.setRange(1, 5)
         self.circle_limit.setValue(5)
         for widget in (self.circle_start, self.circle_end, self.circle_step):
             widget.setMaximumWidth(110)
